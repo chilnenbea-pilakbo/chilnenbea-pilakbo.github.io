@@ -160,6 +160,20 @@ section{padding-block:clamp(44px,7vw,84px);border-top:1px solid var(--line);scro
 .other strong{display:block;font-weight:600}
 .other p{color:var(--muted);font-size:.93rem}
 
+@media (prefers-reduced-motion:no-preference){
+  .hero .wrap>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero .wrap>*:nth-child(2){animation-delay:.12s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card{transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.nav a[aria-current="true"]{color:var(--fg);box-shadow:inset 0 -2px 0 var(--gold)}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;color:inherit}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,10,20,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-block:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lb img{max-width:100%;max-height:calc(100% - 64px);width:auto;height:auto;background:#fff;border-radius:3px}
+.lb-cap{margin:0;max-width:70ch;color:#E8EDF7;font:400 .85rem/1.5 var(--mono);text-align:center}
+.lb-x{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.4);color:#fff;font:400 1.6rem/1 var(--body);cursor:pointer}
+
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font:400 .8rem/1.6 var(--mono)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 </style>
@@ -426,16 +440,18 @@ const CONFIG = { email: "chilnenbea@gmail.com", github: "https://github.com/chil
 /* Projets : une entrée par projet. cat = "acad" ou "tech". Ajoutez un champ url si vous publiez un lien. */
 const PROJECTS = [
   { cat: "acad",
-    fr: { t: `Déterminants cliniques de la bilirubine totale`, d: `Analyse en binôme de la bilirubine totale chez des patients atteints de paludisme, à partir de données hospitalières réelles : analyse exploratoire, corrélations, régression multiple et diagnostic des résidus sous R.` },
-    en: { t: `Clinical determinants of total bilirubin`, d: `Paired analysis of total bilirubin in malaria patients, using real hospital data: exploratory analysis, correlations, multiple regression and residual diagnostics in R.` },
+    fr: { t: `Déterminants cliniques de la bilirubine totale`, d: `Régression linéaire multiple sur 108 patients atteints de paludisme, avec tests diagnostiques et analyse de robustesse, sous R.` },
+    en: { t: `Clinical determinants of total bilirubin`, d: `Multiple linear regression on 108 malaria patients, with diagnostic tests and a robustness analysis, in R.` },
+    r: { fr: `L'âge est le seul déterminant significatif : la bilirubine totale augmente d'environ 0,65 % par année supplémentaire, toutes choses égales par ailleurs. Le modèle est globalement significatif et explique 13,3 % de la variabilité. Il met aussi en évidence un effet de confusion lié à l'âge, et les résultats restent stables.`, en: `Age is the only significant determinant: total bilirubin rises by about 0.65% per additional year, all else equal. The model is significant overall and explains 13.3% of the variability. It also reveals a confounding effect linked to age, and the results hold up.` },
     tags: ["R", ["Régression multiple", "Multiple regression"], ["Santé", "Health"]] },
   { cat: "acad",
     fr: { t: `Femmes camerounaises : déterminants socio-économiques`, d: `Économétrie des variables qualitatives appliquée à l'Enquête démographique et de santé du Cameroun 2018-2019.` },
     en: { t: `Cameroonian women: socio-economic determinants`, d: `Econometrics of qualitative variables applied to the 2018-2019 Cameroon Demographic and Health Survey.` },
     tags: [["Économétrie", "Econometrics"], ["EDS 2018-2019", "DHS 2018-2019"]] },
   { cat: "acad",
-    fr: { t: `Couverture sanitaire universelle : profils mondiaux et zone CEMAC`, d: `Typologie des pays par analyse des correspondances multiples et classification hiérarchique, puis positionnement de la zone CEMAC par analyse discriminante.` },
-    en: { t: `Universal health coverage: global profiles and the CEMAC region`, d: `Country typology with multiple correspondence analysis and hierarchical clustering, then placement of the CEMAC region with discriminant analysis.` },
+    fr: { t: `Couverture sanitaire universelle : profils mondiaux et zone CEMAC`, d: `Analyse exploratoire multidimensionnelle de 44 pays, typologie par classification, puis analyse discriminante pour positionner la zone CEMAC.` },
+    en: { t: `Universal health coverage: global profiles and the CEMAC region`, d: `Multidimensional exploratory analysis of 44 countries, a typology by clustering, then discriminant analysis to place the CEMAC region.` },
+    r: { fr: `Quatre dimensions expliquent 71,1 % de l'information et dégagent trois groupes de pays. Les six pays de la CEMAC appartiennent tous au groupe le plus défavorisé. L'analyse discriminante confirme cette typologie : corrélation canonique de 0,91 et 90,9 % de pays bien classés.`, en: `Four dimensions explain 71.1% of the information and yield three country groups. All six CEMAC countries fall in the most disadvantaged group. Discriminant analysis confirms the typology: canonical correlation of 0.91 and 90.9% of countries correctly classified.` },
     tags: [["ACM", "MCA"], ["CAH", "HAC"], ["Analyse discriminante", "Discriminant analysis"]] },
   { cat: "acad",
     fr: { t: `Rendement scolaire au secondaire, Cameroun`, d: `Étude statistique sous R des facteurs associés au rendement des élèves du secondaire.` },
@@ -458,8 +474,9 @@ const PROJECTS = [
     en: { t: `Data ethics and governance audit`, d: `Group report reviewing a data science project from the angle of data ethics and privacy.` },
     tags: [["Éthique des données", "Data ethics"], ["Gouvernance", "Governance"]] },
   { cat: "tech",
-    fr: { t: `Monitoring environnemental du Bassin du Congo`, d: `Architecture Big Data en cinq couches : collecte (API NASA FIRMS et Open-Meteo), ingestion en temps réel (Apache Kafka), stockage NoSQL (MongoDB), traitement (Apache Spark) et visualisation (Streamlit). Elle sert à repérer tôt les anomalies climatiques et à cartographier les zones à risque (incendies, sécheresse).` },
-    en: { t: `Environmental monitoring of the Congo Basin`, d: `Five-layer Big Data architecture: collection (NASA FIRMS and Open-Meteo APIs), real-time ingestion (Apache Kafka), NoSQL storage (MongoDB), processing (Apache Spark) and visualisation (Streamlit). It helps spot climate anomalies early and map areas at risk (fires, drought).` },
+    fr: { t: `Monitoring environnemental du Bassin du Congo`, d: `Architecture Big Data en cinq couches : collecte automatisée de données ouvertes (API NASA FIRMS et Open-Meteo), ingestion en temps réel (Apache Kafka), stockage NoSQL (MongoDB), traitement (Apache Spark) et visualisation (tableau de bord Streamlit).` },
+    en: { t: `Environmental monitoring of the Congo Basin`, d: `Five-layer Big Data architecture: automated collection of open data (NASA FIRMS and Open-Meteo APIs), real-time ingestion (Apache Kafka), NoSQL storage (MongoDB), processing (Apache Spark) and visualisation (Streamlit dashboard).` },
+    r: { fr: `Le système suit les paramètres environnementaux, détecte les zones critiques, les cartographie et génère des alertes précoces. Il sert d'outil d'aide à la décision pour prévenir les risques écologiques et gérer durablement les ressources naturelles.`, en: `The system tracks environmental parameters, detects critical areas, maps them and raises early alerts. It supports decisions to prevent ecological risks and manage natural resources sustainably.` },
     tags: ["Apache Kafka", "Apache Spark", "MongoDB", "Streamlit"] },
   { cat: "tech",
     fr: { t: `Détection d'objets scolaires avec YOLOv8`, d: `Projet de groupe en apprentissage profond : détecter stylos, cahiers et téléphones, avec un modèle entraîné sur Kaggle.` },
@@ -505,7 +522,7 @@ const cards = document.getElementById("cards");
 cards.innerHTML = PROJECTS.filter(p => !p.o).map(p => `
   <li class="card" data-cat="${p.cat}">
     <span class="kind">${({ acad: L("Académique", "Academic"), tech: L("Technique", "Technical"), pro: L("Mission", "Assignment") })[p.cat]}</span>
-    ${p.img ? `<img src="${p.img[0]}" width="${p.img[1]}" height="${p.img[2]}" loading="lazy" alt="${p.img[3]}">` : ""}
+    ${p.img ? `<button type="button" class="zoom" aria-label="Agrandir l'image / Enlarge image"><img src="${p.img[0]}" width="${p.img[1]}" height="${p.img[2]}" loading="lazy" alt="${p.img[3]}"></button>` : ""}
     <h3>${L(p.fr.t, p.en.t)}</h3>
     ${L(p.fr.d, p.en.d, "p")}
     ${p.r ? `<p class="result"><strong>${L("Résultat", "Result")}</strong>${L(p.r.fr, p.r.en)}</p>` : ""}
@@ -518,6 +535,27 @@ document.querySelectorAll(".filters button").forEach(b => b.addEventListener("cl
   document.querySelectorAll(".card, .other").forEach(c => { c.hidden = b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f; });
   document.getElementById("others-wrap").hidden = !document.querySelector(".other:not([hidden])");
 }));
+
+/* Lightbox */
+const lb = document.createElement("div");
+lb.className = "lb"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+lb.innerHTML = '<button type="button" class="lb-x" aria-label="Fermer / Close">×</button><img alt=""><p class="lb-cap"></p>';
+document.body.appendChild(lb);
+let lbGal = false, lbBack = null, gNav = null;
+function lbSet(img) { lb.querySelector("img").src = img.currentSrc || img.src; lb.querySelector("img").alt = img.alt; lb.querySelector(".lb-cap").textContent = img.alt; }
+function lbClose() { lb.hidden = true; document.body.style.overflow = ""; if (lbBack && lbBack.focus) lbBack.focus(); }
+document.addEventListener("click", e => {
+  const z = e.target.closest(".zoom");
+  if (z) { lbBack = z; lbGal = z.hasAttribute("data-gal"); lbSet(z.querySelector("img")); lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-x").focus(); return; }
+  if (e.target === lb || e.target.closest(".lb-x")) lbClose();
+});
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") lbClose();
+  else if (e.key === "Tab") { e.preventDefault(); lb.querySelector(".lb-x").focus(); }
+  else if (lbGal && gNav && e.key === "ArrowRight") gNav(1);
+  else if (lbGal && gNav && e.key === "ArrowLeft") gNav(-1);
+});
 
 /* Featured project gallery */
 const GALLERY = [
@@ -552,12 +590,32 @@ const GALLERY = [
   function show(i) {
     cur = i; const g = GALLERY[i], l = root.dataset.lang === "en" ? "en" : "fr";
     tabs.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
-    shot.innerHTML = `<img src="${g.src}" width="${g.w}" height="${g.h}" alt="${g[l]}"><figcaption>${L(g.fr, g.en)}</figcaption>`;
+    shot.innerHTML = `<button type="button" class="zoom" data-gal aria-label="Agrandir l'image / Enlarge image"><img src="${g.src}" width="${g.w}" height="${g.h}" alt="${g[l]}"></button><figcaption>${L(g.fr, g.en)}</figcaption>`;
+    if (!lb.hidden && lbGal) lbSet(shot.querySelector("img"));
   }
+  gNav = d => show((cur + d + GALLERY.length) % GALLERY.length);
   tabs.innerHTML = GALLERY.map(g => `<button type="button" aria-pressed="false">${L(g.tab[0], g.tab[1])}</button>`).join("");
-  tabs.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => show(i)));
+  tabs.querySelectorAll("button").forEach((b, i) => {
+    b.addEventListener("click", () => show(i));
+    b.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault(); gNav(e.key === "ArrowRight" ? 1 : -1); tabs.querySelectorAll("button")[cur].focus();
+    });
+  });
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => show(cur)));
   show(0);
+})();
+
+/* Active section in the menu */
+(function () {
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.removeAttribute("aria-current"));
+    links[secs.indexOf(e.target)].setAttribute("aria-current", "true");
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  secs.forEach(x => x && io.observe(x));
 })();
 
 /* Contact */

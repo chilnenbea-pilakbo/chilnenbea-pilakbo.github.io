@@ -202,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
           <a class="btn ghost" href="#contact"><span class="fr">Me contacter</span><span class="en">Get in touch</span></a>
         </div>
       </div>
-      <figure class="hero-photo"><img src="images/portrait.webp" width="640" height="746" alt="Portrait d'Alphonse Pilakbo Chilnenbe"></figure>
+      <figure class="hero-photo"><img src="portrait.webp" width="640" height="746" alt="Portrait d'Alphonse Pilakbo Chilnenbe"></figure>
     </div>
   </div>
 
@@ -469,7 +469,7 @@ const PROJECTS = [
     fr: { t: `Génération de texte`, d: `Comparaison de quatre modèles (deux modèles de tutoriel, simple et profond, et deux modèles à plongements, léger et profond) selon la méthode de décodage : glouton, ou température de 0,2 à 1,0. La mesure est la part de mots valides générés, en moyenne sur 10 graines aléatoires.` },
     en: { t: `Text generation`, d: `Comparison of four models (two tutorial models, simple and deep, and two embedding models, light and deep) across decoding methods: greedy, or temperature from 0.2 to 1.0. The measure is the share of valid words generated, averaged over 10 random seeds.` },
     r: { fr: `Les modèles à plongements produisent plus de mots valides dans tous les réglages.`, en: `The embedding models produce more valid words in every setting.` },
-    img: ["images/nlp-generation.webp", 1088, 429, "Diagramme à barres : part de mots valides selon le modèle et la méthode de décodage"],
+    img: ["nlp-generation.webp", 1088, 429, "Diagramme à barres : part de mots valides selon le modèle et la méthode de décodage"],
     tags: ["NLP", ["Plongements", "Embeddings"], ["Génération de texte", "Text generation"]] },
   { cat: "tech",
     fr: { t: `Entrepôt de données d'une compagnie aérienne`, d: `Modélisation dimensionnelle en étoile (neuf dimensions et une table de faits), indicateurs aériens (Yield, RPK, ASK, Load Factor, RASK, OTP) et script SQL exécutable.` },
@@ -521,28 +521,28 @@ document.querySelectorAll(".filters button").forEach(b => b.addEventListener("cl
 
 /* Featured project gallery */
 const GALLERY = [
-  { src: "images/dash-presentation.webp", w: 1400, h: 711, tab: ["Tableau de bord", "Dashboard"],
+  { src: "dash-presentation.webp", w: 1400, h: 711, tab: ["Tableau de bord", "Dashboard"],
     fr: `Tableau de bord Streamlit, page de présentation : chiffres clés du projet et carte des trois groupes de pays.`,
     en: `Streamlit dashboard, overview page: key figures and the map of the three country groups.` },
-  { src: "images/dash-typologie.webp", w: 1400, h: 711, tab: ["Typologie", "Typology"],
+  { src: "dash-typologie.webp", w: 1400, h: 711, tab: ["Typologie", "Typology"],
     fr: `Page Typologie : les trois groupes de pays et la liste des pays de chacun.`,
     en: `Typology page: the three country groups and the countries in each.` },
-  { src: "images/dash-indicateurs.webp", w: 1400, h: 711, tab: ["Indicateurs", "Indicators"],
+  { src: "dash-indicateurs.webp", w: 1400, h: 711, tab: ["Indicateurs", "Indicators"],
     fr: `Page Indicateurs : fréquence des sécheresses (SPI-3 ≤ -1) de 2011 à 2025, en carte et en classement.`,
     en: `Indicators page: drought frequency (SPI-3 ≤ -1) from 2011 to 2025, as a map and a ranking.` },
-  { src: "images/acp-valeurs-propres.webp", w: 1100, h: 846, tab: ["Valeurs propres", "Eigenvalues"],
+  { src: "acp-valeurs-propres.webp", w: 1100, h: 846, tab: ["Valeurs propres", "Eigenvalues"],
     fr: `Analyse parallèle : les deux premières valeurs propres dépassent le seuil du hasard, les suivantes non. Deux axes sont retenus.`,
     en: `Parallel analysis: the first two eigenvalues exceed the chance threshold, the others do not. Two axes are kept.` },
-  { src: "images/acp-cercle-1-2.webp", w: 1000, h: 1050, tab: ["Cercle 1-2", "Circle 1-2"],
+  { src: "acp-cercle-1-2.webp", w: 1000, h: 1050, tab: ["Cercle 1-2", "Circle 1-2"],
     fr: `Cercle des corrélations, axes 1 et 2 (40,0 % et 24,2 % de la variance) : indicateurs actifs en bleu, indicateurs supplémentaires en orange.`,
     en: `Correlation circle, axes 1 and 2 (40.0% and 24.2% of the variance): active indicators in blue, supplementary indicators in orange.` },
-  { src: "images/acp-pays.webp", w: 1100, h: 974, tab: ["Pays", "Countries"],
+  { src: "acp-pays.webp", w: 1100, h: 974, tab: ["Pays", "Countries"],
     fr: `Position des pays sur les axes 1 et 2. La taille du point indique la qualité de représentation.`,
     en: `Position of the countries on axes 1 and 2. Point size shows the quality of representation.` },
-  { src: "images/carte-groupes.webp", w: 1200, h: 953, tab: ["Carte", "Map"],
+  { src: "carte-groupes.webp", w: 1200, h: 953, tab: ["Carte", "Map"],
     fr: `Carte des trois groupes de pays issus de la classification. Sao Tomé-et-Principe reste hors groupe.`,
     en: `Map of the three country groups from the clustering. São Tomé and Príncipe stays outside the groups.` },
-  { src: "images/acp-cercle-3-4.webp", w: 1000, h: 1083, tab: ["Cercle 3-4", "Circle 3-4"],
+  { src: "acp-cercle-3-4.webp", w: 1000, h: 1083, tab: ["Cercle 3-4", "Circle 3-4"],
     fr: `Cercle des corrélations, axes 3 et 4 : axes non retenus par l'analyse parallèle, lecture descriptive seulement.`,
     en: `Correlation circle, axes 3 and 4: axes not kept by the parallel analysis, descriptive reading only.` }
 ];

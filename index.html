@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alphonse Pilakbo Chilnenbe | Statisticien et data scientist</title>
+<meta name="description" content="Alphonse Pilakbo Chilnenbe, statisticien et data scientist en formation à l'ISSEA (Master professionnel en Data Science Modélisation Statistique). À la recherche d'un stage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B3A9A'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23F2B01E'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky header, asymmetric hero (text + a true regression plot), then ledger-style sections. */
+:root{
+  --bg:#F4F6FA; --surface:#FBFCFE; --fg:#0F1B33; --muted:#55627A; --line:#D6DCE8;
+  --accent:#0B3A9A; --on-accent:#FFFFFF; --gold:#B07400;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1220; --surface:#111A2E; --fg:#E8EDF7; --muted:#9AA7C0; --line:#23304A;
+    --accent:#7BA6FF; --on-accent:#07122A; --gold:#F2B01E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --surface:#111A2E; --fg:#E8EDF7; --muted:#9AA7C0; --line:#23304A;
+  --accent:#7BA6FF; --on-accent:#07122A; --gold:#F2B01E; color-scheme:dark;
+}
+
+html:not([data-lang="en"]) .en{display:none}
+html[data-lang="en"] .fr{display:none}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-block:10px}
+.brand{font:700 1.05rem/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;gap:4px;overflow-x:auto;min-width:0;order:3;flex:1 1 100%;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 .8rem/1 var(--mono);text-transform:uppercase;letter-spacing:.07em;text-decoration:none;color:var(--muted);padding:10px 10px;border-radius:4px;white-space:nowrap}
+.nav a:hover{color:var(--fg)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{font:500 .78rem/1 var(--mono);letter-spacing:.06em;border:0;background:transparent;color:var(--muted);padding:8px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+@media (min-width:760px){
+  .nav{order:0;flex:0 1 auto;margin-left:auto}
+  .lang{order:4}
+}
+
+/* Hero */
+.hero{padding-block:clamp(36px,7vw,84px) clamp(40px,7vw,80px)}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media (min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}}
+.eyebrow{font:500 .78rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+.hero h1{font-size:clamp(2.5rem,8vw,4.7rem);font-weight:750;letter-spacing:-.03em;margin-top:14px;line-height:1.02}
+.role{font:600 clamp(1.1rem,2.6vw,1.45rem)/1.3 var(--display);margin-top:18px}
+.lede{color:var(--muted);max-width:52ch;margin-top:14px;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font:600 .95rem/1 var(--body);text-decoration:none;padding:14px 20px;border-radius:6px;border:1.5px solid var(--fg);transition:background .15s,color .15s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+
+/* Sections */
+section{padding-block:clamp(44px,7vw,84px);border-top:1px solid var(--line);scroll-margin-top:110px}
+.head{display:grid;gap:8px;margin-bottom:32px}
+.head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;letter-spacing:-.02em}
+
+.about{display:grid;gap:36px}
+@media (min-width:860px){.about{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:64px}}
+.prose{display:grid;gap:16px;max-width:64ch;align-content:start}
+.facts{display:grid;gap:0;align-content:start;margin:0}
+.facts div{display:grid;gap:2px;padding:14px 0;border-top:1px solid var(--line)}
+.facts div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{font:500 .72rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+
+.skills{display:grid;gap:36px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.skills h3{font-size:1.1rem;font-weight:650;margin-bottom:10px}
+.skills li{padding:9px 0;border-top:1px solid var(--line);font-size:.97rem}
+.skills li:last-child{border-bottom:1px solid var(--line)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:500 .8rem/1 var(--mono);letter-spacing:.04em;padding:10px 14px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+.card{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:4px;min-width:0}
+.kind{font:500 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.card h3{font-size:1.22rem;font-weight:650;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags li{font:400 .72rem/1 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:3px;color:var(--fg)}
+
+.path li{display:grid;gap:4px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.path li:last-child{border-bottom:1px solid var(--line)}
+@media (min-width:600px){.path li{grid-template-columns:10.5rem minmax(0,1fr)}}
+.when{font:500 .85rem/1.6 var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
+.path h3{font-size:1.2rem;font-weight:650;margin-bottom:4px}
+.path p{color:var(--muted);max-width:62ch}
+
+.contact-grid{display:grid;gap:32px}
+@media (min-width:860px){.contact-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px}}
+.rows{margin:0}
+.rows div{display:grid;grid-template-columns:6rem minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.rows div:last-child{border-bottom:1px solid var(--line)}
+.rows dt{font:500 .72rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.rows dd{margin:0;min-width:0;overflow-wrap:anywhere;font-weight:500}
+.todo{color:var(--muted);font-weight:400;font-style:italic}
+.copy{font:500 .75rem/1 var(--mono);padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:4px;cursor:pointer}
+
+.side{display:grid;align-content:start;min-width:0}
+.portrait{margin:0 0 22px;max-width:260px}
+.portrait img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line)}
+
+.feature{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:clamp(18px,3vw,32px);display:grid;gap:32px;margin-bottom:44px;min-width:0}
+.feature-top{display:grid;gap:32px}
+@media (min-width:900px){.feature-top{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px}}
+.feature h3{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;letter-spacing:-.02em;margin:12px 0 4px}
+.feature .lede{max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;align-content:start}
+.stats div{display:flex;flex-direction:column-reverse;gap:6px;padding:16px 16px 16px 0;border-top:1px solid var(--line)}
+.stats dd{margin:0;font:700 clamp(1.5rem,3.2vw,2rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.stats dt{font-size:.84rem;line-height:1.4;color:var(--muted)}
+.pipe-label{margin:22px 0 10px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;counter-reset:step}
+.pipe li{counter-increment:step;display:flex;gap:8px;align-items:baseline;font:500 .76rem/1.3 var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.pipe li::before{content:counter(step);color:var(--accent);font-weight:500}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.gtabs button{font:500 .8rem/1 var(--mono);letter-spacing:.04em;padding:10px 14px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;cursor:pointer}
+.gtabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.shot{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px;min-width:0}
+.shot img{display:block;margin-inline:auto;width:auto;max-width:100%;height:auto;max-height:640px;background:#fff}
+.shot figcaption{font:400 .8rem/1.5 var(--mono);color:var(--muted);margin-top:12px}
+.card img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:3px;background:#fff}
+
+.eyebrow::before{content:"";display:inline-block;width:26px;height:3px;background:var(--gold);margin-right:10px;vertical-align:middle}
+.seek{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:500 .8rem/1 var(--mono);letter-spacing:.04em;padding:8px 12px;border:1px solid var(--gold);border-radius:999px}
+.seek::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.hero-photo{margin:0;justify-self:center;width:100%;max-width:320px}
+.hero-photo img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:12px 12px 0 var(--gold)}
+.feature{border-top:4px solid var(--gold)}
+.cards{align-items:start}
+.card .result{color:var(--fg);font-size:.95rem}
+.result strong{color:var(--accent);font:500 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-right:6px}
+.others{margin-top:48px}
+.others h3{font-size:1.2rem;font-weight:650;margin-bottom:14px}
+.others ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 40px}
+.other{padding:14px 0;border-top:1px solid var(--line);min-width:0}
+.other strong{display:block;font-weight:600}
+.other p{color:var(--muted);font-size:.93rem}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font:400 .8rem/1.6 var(--mono)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alphonse Pilakbo Chilnenbe | Statisticien et data scientist">
+<meta property="og:description" content="Portfolio : projets en statistique, data science et Big Data. À la recherche d'un stage.">
+<meta name="theme-color" content="#0B3A9A">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Alphonse Pilakbo</a>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#profil"><span class="fr">Profil</span><span class="en">About</span></a>
+      <a href="#competences"><span class="fr">Compétences</span><span class="en">Skills</span></a>
+      <a href="#projets"><span class="fr">Projets</span><span class="en">Projects</span></a>
+      <a href="#parcours"><span class="fr">Parcours</span><span class="en">Background</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-l="fr" aria-pressed="true">FR</button>
+      <button type="button" data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow"><span class="fr">Master professionnel · ISSEA · Yaoundé</span><span class="en">Professional Master's · ISSEA · Yaoundé</span></p>
+        <h1>Alphonse Pilakbo Chilnenbe</h1>
+        <p class="role"><span class="fr">Statisticien et data scientist en formation</span><span class="en">Statistician and data scientist in training</span></p>
+        <p class="seek"><span class="fr">À la recherche d'un stage</span><span class="en">Looking for an internship</span></p>
+        <p class="lede fr">J'analyse des données d'enquête, de santé et de climat, et je construis les outils qui les rendent utiles : entrepôt de données, tableau de bord, rapport clair. Je travaille avec rigueur et dans le respect de l'éthique des données.</p>
+        <p class="lede en">I analyse survey, health and climate data, and build the tools that make it useful: data warehouse, dashboard, clear report. I work with rigour and with respect for data ethics.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projets"><span class="fr">Voir les projets</span><span class="en">See projects</span></a>
+          <a class="btn ghost" href="#contact"><span class="fr">Me contacter</span><span class="en">Get in touch</span></a>
+        </div>
+      </div>
+      <figure class="hero-photo"><img src="images/portrait.webp" width="640" height="746" alt="Portrait d'Alphonse Pilakbo Chilnenbe"></figure>
+    </div>
+  </div>
+
+  <section id="profil">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span class="fr">Profil</span><span class="en">About</span></p>
+        <h2><span class="fr">De la salle de classe aux données</span><span class="en">From the classroom to data</span></h2>
+      </div>
+      <div class="about">
+        <div class="prose">
+          <p class="fr">Pendant huit ans, j'ai enseigné les mathématiques et la physique-chimie dans le secondaire, au Tchad. Ce métier m'a appris à expliquer un raisonnement simplement, et je garde cette exigence dans chaque rapport d'analyse.</p>
+          <p class="en">For eight years I taught mathematics and physics-chemistry in secondary school in Chad. That work taught me to explain a line of reasoning simply, and I keep that standard in every analysis report.</p>
+          <p class="fr">De juillet 2024 à juin 2025, j'ai été assistant du data manager à l'Agence de Contractualisation et de Vérification du Kanem-Lac, où je contrôlais les données des vérifications et des enquêtes communautaires. Depuis 2025, je prépare le Master professionnel en Data Science Modélisation Statistique à l'ISSEA : statistique, apprentissage automatique, ingénierie des données et bases de données.</p>
+          <p class="en">From July 2024 to June 2025 I was assistant to the data manager at the Agence de Contractualisation et de Vérification in Kanem-Lac, where I checked data from verifications and community surveys. Since 2025 I have been enrolled in the Professional Master's in Data Science and Statistical Modelling at ISSEA: statistics, machine learning, data engineering and databases.</p>
+          <p class="fr">Je suis ouvert aux échanges et aux collaborations autour de l'analyse de données.</p>
+          <p class="en">I am open to conversations and collaborations around data analysis.</p>
+        </div>
+        <div class="side">
+        <dl class="facts">
+          <div><dt><span class="fr">Formation</span><span class="en">Studies</span></dt><dd><span class="fr">Master professionnel en Data Science Modélisation Statistique, ISSEA</span><span class="en">Professional Master's in Data Science and Statistical Modelling, ISSEA</span></dd></div>
+          <div><dt><span class="fr">Basé à</span><span class="en">Based in</span></dt><dd><span class="fr">Yaoundé, Cameroun</span><span class="en">Yaoundé, Cameroon</span></dd></div>
+          <div><dt><span class="fr">Originaire de</span><span class="en">From</span></dt><dd><span class="fr">N'Djamena, Tchad</span><span class="en">N'Djamena, Chad</span></dd></div>
+          <div><dt><span class="fr">Langues</span><span class="en">Languages</span></dt><dd><span class="fr">Français, arabe tchadien, moundang ; anglais lu et écrit</span><span class="en">French, Chadian Arabic, Moundang; English read and written</span></dd></div>
+        </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span class="fr">Compétences</span><span class="en">Skills</span></p>
+        <h2><span class="fr">Ce que j'utilise au quotidien</span><span class="en">What I work with</span></h2>
+      </div>
+      <div class="skills">
+        <div>
+          <h3><span class="fr">Langages et outils</span><span class="en">Languages and tools</span></h3>
+          <ul>
+            <li>R</li><li>Python</li><li>SQL · PostgreSQL · SQLite · DBeaver</li>
+            <li>LaTeX · Beamer · Overleaf</li><li>Jupyter Notebook · Kaggle</li><li>Streamlit</li><li>Apache Kafka · Spark · MongoDB</li>
+            <li>Git · GitHub · GitHub Actions</li><li>SPSS</li><li>Linux (Ubuntu)</li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="fr">Statistique</span><span class="en">Statistics</span></h3>
+          <ul>
+            <li><span class="fr">Régression linéaire</span><span class="en">Linear regression</span></li>
+            <li><span class="fr">Économétrie des variables qualitatives</span><span class="en">Econometrics of qualitative variables</span></li>
+            <li><span class="fr">ANOVA et tests statistiques</span><span class="en">ANOVA and statistical tests</span></li>
+            <li><span class="fr">Séries temporelles</span><span class="en">Time series</span></li>
+            <li><span class="fr">ACP · AFC · ACM</span><span class="en">PCA · CA · MCA</span></li>
+            <li><span class="fr">Classification et analyse discriminante</span><span class="en">Clustering and discriminant analysis</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="fr">Apprentissage automatique</span><span class="en">Machine learning</span></h3>
+          <ul>
+            <li><span class="fr">Apprentissage automatique</span><span class="en">Machine learning</span></li>
+            <li><span class="fr">Apprentissage profond</span><span class="en">Deep learning</span></li>
+            <li><span class="fr">Détection d'objets (YOLOv8)</span><span class="en">Object detection (YOLOv8)</span></li>
+            <li><span class="fr">Traitement du langage naturel</span><span class="en">Natural language processing</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="fr">Données et systèmes</span><span class="en">Data and systems</span></h3>
+          <ul>
+            <li><span class="fr">Conception de bases de données</span><span class="en">Database design</span></li>
+            <li><span class="fr">Modélisation MERISE</span><span class="en">MERISE modelling</span></li>
+            <li><span class="fr">Ontologies RDF / OWL</span><span class="en">RDF / OWL ontologies</span></li>
+            <li><span class="fr">Entrepôt de données et tableaux de bord interactifs</span><span class="en">Data warehouse and interactive dashboards</span></li>
+            <li><span class="fr">Web scraping avec rvest</span><span class="en">Web scraping with rvest</span></li>
+            <li><span class="fr">Éthique et confidentialité des données</span><span class="en">Data ethics and privacy</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span class="fr">Projets</span><span class="en">Projects</span></p>
+        <h2><span class="fr">Travaux choisis</span><span class="en">Selected work</span></h2>
+      </div>
+
+      <article class="feature" id="climat">
+        <div class="feature-top">
+          <div>
+            <p class="kind"><span class="fr">Projet à la une · projet tutoré en binôme, ISSEA 2026</span><span class="en">Featured · paired supervised project, ISSEA 2026</span></p>
+            <h3><span class="fr">Perturbations climatiques en Afrique de l'Ouest et du Centre</span><span class="en">Climate disturbances in West and Central Africa</span></h3>
+            <p class="lede fr">Quels pays partagent des profils de perturbations climatiques comparables ? Le projet croise les précipitations CHIRPS et la réanalyse ERA5 sur 2011-2025, calcule des indicateurs climatiques, puis regroupe les pays par analyse en composantes principales et classification hiérarchique de Ward. Le Tchad se retrouve dans le groupe du Sahel continental, avec le Burkina Faso, le Mali, la Mauritanie et le Niger.</p>
+            <p class="lede en">Which countries share comparable climate disturbance profiles? The project combines CHIRPS rainfall and ERA5 reanalysis over 2011-2025, computes climate indicators, then groups countries with principal component analysis and Ward hierarchical clustering. Chad falls in the continental Sahel group, with Burkina Faso, Mali, Mauritania and Niger.</p>
+            <div class="cta">
+              <a class="btn primary" href="https://perturbations-climatiques-aoc.streamlit.app/" target="_blank" rel="noopener"><span class="fr">Ouvrir le tableau de bord</span><span class="en">Open the dashboard</span></a>
+              <a class="btn ghost" href="https://github.com/chilnenbea-pilakbo/perturbations-climatiques" target="_blank" rel="noopener"><span class="fr">Voir le dépôt GitHub</span><span class="en">View the GitHub repository</span></a>
+            </div>
+          </div>
+          <div>
+            <dl class="stats">
+              <div><dt><span class="fr">pays, dont 23 dans la typologie</span><span class="en">countries, 23 of them in the typology</span></dt><dd>25</dd></div>
+              <div><dt><span class="fr">indicateurs actifs, sur 23 calculés</span><span class="en">active indicators, out of 23 computed</span></dt><dd>10</dd></div>
+              <div><dt><span class="fr">groupes de pays</span><span class="en">country groups</span></dt><dd>3</dd></div>
+              <div><dt><span class="fr">période étudiée</span><span class="en">period studied</span></dt><dd>2011–2025</dd></div>
+            </dl>
+            <p class="eyebrow pipe-label"><span class="fr">Chaîne de données</span><span class="en">Data pipeline</span></p>
+            <ol class="pipe">
+              <li>CHIRPS + ERA5</li>
+              <li><span class="fr">Indicateurs (Kaggle)</span><span class="en">Indicators (Kaggle)</span></li>
+              <li><span class="fr">Entrepôt SQLite (DBeaver)</span><span class="en">SQLite warehouse (DBeaver)</span></li>
+              <li><span class="fr">Dépôt GitHub</span><span class="en">GitHub repository</span></li>
+              <li>GitHub Actions</li>
+              <li><span class="fr">Tableau de bord Streamlit</span><span class="en">Streamlit dashboard</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="gallery">
+          <div class="gtabs" id="gtabs" role="group" aria-label="Figures du projet / Project figures"></div>
+          <figure class="shot" id="shot"></figure>
+        </div>
+      </article>
+      <div class="filters" role="group" aria-label="Filtre / Filter">
+        <button type="button" data-f="all" aria-pressed="true"><span class="fr">Tous</span><span class="en">All</span></button>
+        <button type="button" data-f="acad" aria-pressed="false"><span class="fr">Académiques</span><span class="en">Academic</span></button>
+        <button type="button" data-f="tech" aria-pressed="false"><span class="fr">Techniques</span><span class="en">Technical</span></button>
+      </div>
+      <ul class="cards" id="cards"></ul>
+      <div class="others" id="others-wrap">
+        <h3><span class="fr">Autres travaux</span><span class="en">Other work</span></h3>
+        <ul id="others"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span class="fr">Parcours</span><span class="en">Background</span></p>
+        <h2><span class="fr">Étapes principales</span><span class="en">Main steps</span></h2>
+      </div>
+      <ul class="path">
+        <li>
+          <span class="when">2025 – 2027</span>
+          <div>
+            <h3><span class="fr">Master professionnel en Data Science Modélisation Statistique</span><span class="en">Professional Master's in Data Science and Statistical Modelling</span></h3>
+            <p class="fr">ISSEA, Yaoundé. Statistique, apprentissage automatique, ingénierie des données, analyse d'algorithmes, modélisation des systèmes d'information et conception de bases de données.</p>
+            <p class="en">ISSEA, Yaoundé. Statistics, machine learning, data engineering, algorithm analysis, information systems modelling and database design.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2024 – 2025</span>
+          <div>
+            <h3><span class="fr">Assistant data manager</span><span class="en">Assistant data manager</span></h3>
+            <p class="fr">Agence de Contractualisation et de Vérification, Kanem-Lac, Tchad. Archivage numérique des rapports de vérification sur SharePoint, puis saisie et contrôle des données des vérifications et des enquêtes communautaires dans le portail FBP (financement basé sur la performance).</p>
+            <p class="en">Agence de Contractualisation et de Vérification, Kanem-Lac, Chad. Digital archiving of verification reports on SharePoint, then entry and checking of data from verifications and community surveys in the FBP portal (performance-based financing).</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2016 – 2024</span>
+          <div>
+            <h3><span class="fr">Enseignant de mathématiques et de physique-chimie</span><span class="en">Mathematics and physics-chemistry teacher</span></h3>
+            <p class="fr">Plusieurs établissements secondaires de N'Djamena, Tchad. Chef du département de mathématiques : cours, tutorat et suivi des élèves en difficulté.</p>
+            <p class="en">Several secondary schools in N'Djamena, Chad. Head of the mathematics department: teaching, tutoring and support for struggling students.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2023</span>
+          <div>
+            <h3><span class="fr">Licence en mathématiques</span><span class="en">Bachelor's degree in mathematics</span></h3>
+            <p class="fr">Université de N'Djamena, Tchad.</p>
+            <p class="en">University of N'Djamena, Chad.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2015</span>
+          <div>
+            <h3><span class="fr">DIPES1, option mathématiques-informatique</span><span class="en">Secondary teaching diploma (DIPES1), mathematics and computer science</span></h3>
+            <p class="fr">École Normale Supérieure de Bongor, Tchad.</p>
+            <p class="en">École Normale Supérieure de Bongor, Chad.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2012</span>
+          <div>
+            <h3><span class="fr">Baccalauréat, série D</span><span class="en">Baccalauréat, series D</span></h3>
+            <p class="fr">Lycée de Guelo, Tchad.</p>
+            <p class="en">Lycée de Guelo, Chad.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="head" style="margin-bottom:0;align-content:start">
+          <p class="eyebrow">Contact</p>
+          <h2><span class="fr">Échangeons</span><span class="en">Let's talk</span></h2>
+          <p class="lede fr" style="margin-top:6px">Pour une collaboration, une question sur un projet ou une analyse de données, écrivez-moi.</p>
+          <p class="lede en" style="margin-top:6px">For a collaboration, a question about a project or a data analysis, write to me.</p>
+        </div>
+        <dl class="rows" id="rows"></dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Alphonse Pilakbo Chilnenbe</span>
+    <span>Yaoundé, Cameroun · N'Djamena, Tchad</span>
+  </div>
+</footer>
+
+<script>
+/* Coordonnées. Le CV (sans téléphones) est le fichier cv-alphonse-pilakbo.pdf placé à côté de index.html. */
+const CONFIG = { email: "chilnenbea@gmail.com", github: "https://github.com/chilnenbea-pilakbo", linkedin: "https://www.linkedin.com/in/alphonse-chilnenbe-9a3154290/", kaggle: "https://www.kaggle.com/alphonsechilnenbe", cv: "cv-alphonse-pilakbo.pdf" };
+
+/* Projets : une entrée par projet. cat = "acad" ou "tech". Ajoutez un champ url si vous publiez un lien. */
+const PROJECTS = [
+  { cat: "acad",
+    fr: { t: `Déterminants cliniques de la bilirubine totale`, d: `Analyse en binôme de la bilirubine totale chez des patients atteints de paludisme, à partir de données hospitalières réelles : analyse exploratoire, corrélations, régression multiple et diagnostic des résidus sous R.` },
+    en: { t: `Clinical determinants of total bilirubin`, d: `Paired analysis of total bilirubin in malaria patients, using real hospital data: exploratory analysis, correlations, multiple regression and residual diagnostics in R.` },
+    tags: ["R", ["Régression multiple", "Multiple regression"], ["Santé", "Health"]] },
+  { cat: "acad",
+    fr: { t: `Femmes camerounaises : déterminants socio-économiques`, d: `Économétrie des variables qualitatives appliquée à l'Enquête démographique et de santé du Cameroun 2018-2019.` },
+    en: { t: `Cameroonian women: socio-economic determinants`, d: `Econometrics of qualitative variables applied to the 2018-2019 Cameroon Demographic and Health Survey.` },
+    tags: [["Économétrie", "Econometrics"], ["EDS 2018-2019", "DHS 2018-2019"]] },
+  { cat: "acad",
+    fr: { t: `Couverture sanitaire universelle : profils mondiaux et zone CEMAC`, d: `Typologie des pays par analyse des correspondances multiples et classification hiérarchique, puis positionnement de la zone CEMAC par analyse discriminante.` },
+    en: { t: `Universal health coverage: global profiles and the CEMAC region`, d: `Country typology with multiple correspondence analysis and hierarchical clustering, then placement of the CEMAC region with discriminant analysis.` },
+    tags: [["ACM", "MCA"], ["CAH", "HAC"], ["Analyse discriminante", "Discriminant analysis"]] },
+  { cat: "acad",
+    fr: { t: `Rendement scolaire au secondaire, Cameroun`, d: `Étude statistique sous R des facteurs associés au rendement des élèves du secondaire.` },
+    en: { t: `Secondary school performance in Cameroon`, d: `Statistical study in R of the factors associated with secondary students' performance.` },
+    tags: ["R", ["Statistique", "Statistics"], ["Éducation", "Education"]] },
+  { cat: "acad", o: true,
+    fr: { t: `Résistance aux antimicrobiens à N'Djamena`, d: `Analyse statistique de données de résistance de E. coli et S. aureus, dans une approche One Health.` },
+    en: { t: `Antimicrobial resistance in N'Djamena`, d: `Statistical analysis of E. coli and S. aureus resistance data, within a One Health approach.` },
+    tags: ["One Health", ["Santé publique", "Public health"]] },
+  { cat: "acad", o: true,
+    fr: { t: `ANOVA à un et deux facteurs`, d: `Études de cas présentées en Beamer, dont l'effet de trois traitements sur le rythme cardiaque, traité sous SPSS.` },
+    en: { t: `One-way and two-way ANOVA`, d: `Case studies presented in Beamer, including the effect of three treatments on heart rate, run in SPSS.` },
+    tags: ["ANOVA", "SPSS", "LaTeX · Beamer"] },
+  { cat: "acad", o: true,
+    fr: { t: `Tests du chi-carré`, d: `Tests du chi-carré d'ajustement et d'homogénéité, avec des exemples contextualisés à l'Afrique centrale.` },
+    en: { t: `Chi-square tests`, d: `Chi-square goodness-of-fit and homogeneity tests, with examples set in Central Africa.` },
+    tags: [["Chi-carré", "Chi-square"], ["Tests non paramétriques", "Nonparametric tests"]] },
+  { cat: "acad", o: true,
+    fr: { t: `Audit éthique et gouvernance des données`, d: `Rapport de groupe qui examine un projet de data science sous l'angle de l'éthique et de la confidentialité des données.` },
+    en: { t: `Data ethics and governance audit`, d: `Group report reviewing a data science project from the angle of data ethics and privacy.` },
+    tags: [["Éthique des données", "Data ethics"], ["Gouvernance", "Governance"]] },
+  { cat: "tech",
+    fr: { t: `Monitoring environnemental du Bassin du Congo`, d: `Architecture Big Data en cinq couches : collecte (API NASA FIRMS et Open-Meteo), ingestion en temps réel (Apache Kafka), stockage NoSQL (MongoDB), traitement (Apache Spark) et visualisation (Streamlit). Elle sert à repérer tôt les anomalies climatiques et à cartographier les zones à risque (incendies, sécheresse).` },
+    en: { t: `Environmental monitoring of the Congo Basin`, d: `Five-layer Big Data architecture: collection (NASA FIRMS and Open-Meteo APIs), real-time ingestion (Apache Kafka), NoSQL storage (MongoDB), processing (Apache Spark) and visualisation (Streamlit). It helps spot climate anomalies early and map areas at risk (fires, drought).` },
+    tags: ["Apache Kafka", "Apache Spark", "MongoDB", "Streamlit"] },
+  { cat: "tech",
+    fr: { t: `Détection d'objets scolaires avec YOLOv8`, d: `Projet de groupe en apprentissage profond : détecter stylos, cahiers et téléphones, avec un modèle entraîné sur Kaggle.` },
+    en: { t: `School object detection with YOLOv8`, d: `Group deep learning project: detecting pens, notebooks and phones with a model trained on Kaggle.` },
+    tags: ["YOLOv8", "Ultralytics", "Kaggle", ["Apprentissage profond", "Deep learning"]] },
+  { cat: "tech",
+    fr: { t: `Génération de texte`, d: `Comparaison de quatre modèles (deux modèles de tutoriel, simple et profond, et deux modèles à plongements, léger et profond) selon la méthode de décodage : glouton, ou température de 0,2 à 1,0. La mesure est la part de mots valides générés, en moyenne sur 10 graines aléatoires.` },
+    en: { t: `Text generation`, d: `Comparison of four models (two tutorial models, simple and deep, and two embedding models, light and deep) across decoding methods: greedy, or temperature from 0.2 to 1.0. The measure is the share of valid words generated, averaged over 10 random seeds.` },
+    r: { fr: `Les modèles à plongements produisent plus de mots valides dans tous les réglages.`, en: `The embedding models produce more valid words in every setting.` },
+    img: ["images/nlp-generation.webp", 1088, 429, "Diagramme à barres : part de mots valides selon le modèle et la méthode de décodage"],
+    tags: ["NLP", ["Plongements", "Embeddings"], ["Génération de texte", "Text generation"]] },
+  { cat: "tech",
+    fr: { t: `Entrepôt de données d'une compagnie aérienne`, d: `Modélisation dimensionnelle en étoile (neuf dimensions et une table de faits), indicateurs aériens (Yield, RPK, ASK, Load Factor, RASK, OTP) et script SQL exécutable.` },
+    en: { t: `Airline data warehouse`, d: `Star-schema dimensional model (nine dimensions and one fact table), airline KPIs (Yield, RPK, ASK, Load Factor, RASK, OTP) and an executable SQL script.` },
+    tags: [["Entrepôt de données", "Data warehouse"], ["Schéma en étoile", "Star schema"], "SQL"] },
+  { cat: "tech", o: true,
+    fr: { t: `Système d'information de l'ISSEA`, d: `Modèles MERISE du processus d'admission à l'ISSEA : dictionnaire de données, diagramme de flux (DFD), MCD, MOT et schéma SQL PostgreSQL avec contraintes et requêtes.` },
+    en: { t: `ISSEA information system`, d: `MERISE models of the ISSEA admission process: data dictionary, data flow diagram (DFD), MCD, MOT and a PostgreSQL schema with constraints and queries.` },
+    tags: ["MERISE", "PostgreSQL", ["Bases de données", "Databases"]] },
+  { cat: "tech", o: true,
+    fr: { t: `Ontologie d'une salle de classe`, d: `Modélisation RDF/OWL (TBox et ABox) d'une salle de classe, à partir d'un fichier Turtle fourni.` },
+    en: { t: `Classroom ontology`, d: `RDF/OWL modelling (TBox and ABox) of a classroom, built from a supplied Turtle file.` },
+    tags: ["RDF", "OWL", "Turtle"] }
+];
+
+const L = (fr, en, tag = "span") => `<${tag} class="fr">${fr}</${tag}><${tag} class="en">${en}</${tag}>`;
+const tagLi = t => typeof t === "string" ? `<li>${t}</li>` : `<li>${L(t[0], t[1])}</li>`;
+
+/* Language */
+const root = document.documentElement;
+function setLang(l) {
+  root.dataset.lang = l; root.lang = l;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(saved || ((navigator.language || "fr").toLowerCase().startsWith("en") ? "en" : "fr"));
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+
+/* Projects */
+const cards = document.getElementById("cards");
+cards.innerHTML = PROJECTS.filter(p => !p.o).map(p => `
+  <li class="card" data-cat="${p.cat}">
+    <span class="kind">${({ acad: L("Académique", "Academic"), tech: L("Technique", "Technical"), pro: L("Mission", "Assignment") })[p.cat]}</span>
+    ${p.img ? `<img src="${p.img[0]}" width="${p.img[1]}" height="${p.img[2]}" loading="lazy" alt="${p.img[3]}">` : ""}
+    <h3>${L(p.fr.t, p.en.t)}</h3>
+    ${L(p.fr.d, p.en.d, "p")}
+    ${p.r ? `<p class="result"><strong>${L("Résultat", "Result")}</strong>${L(p.r.fr, p.r.en)}</p>` : ""}
+    <ul class="tags">${p.tags.map(tagLi).join("")}</ul>
+  </li>`).join("");
+document.getElementById("others").innerHTML = PROJECTS.filter(p => p.o).map(p => `
+  <li class="other" data-cat="${p.cat}"><strong>${L(p.fr.t, p.en.t)}</strong>${L(p.fr.d, p.en.d, "p")}</li>`).join("");
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll(".card, .other").forEach(c => { c.hidden = b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f; });
+  document.getElementById("others-wrap").hidden = !document.querySelector(".other:not([hidden])");
+}));
+
+/* Featured project gallery */
+const GALLERY = [
+  { src: "images/dash-presentation.webp", w: 1400, h: 711, tab: ["Tableau de bord", "Dashboard"],
+    fr: `Tableau de bord Streamlit, page de présentation : chiffres clés du projet et carte des trois groupes de pays.`,
+    en: `Streamlit dashboard, overview page: key figures and the map of the three country groups.` },
+  { src: "images/dash-typologie.webp", w: 1400, h: 711, tab: ["Typologie", "Typology"],
+    fr: `Page Typologie : les trois groupes de pays et la liste des pays de chacun.`,
+    en: `Typology page: the three country groups and the countries in each.` },
+  { src: "images/dash-indicateurs.webp", w: 1400, h: 711, tab: ["Indicateurs", "Indicators"],
+    fr: `Page Indicateurs : fréquence des sécheresses (SPI-3 ≤ -1) de 2011 à 2025, en carte et en classement.`,
+    en: `Indicators page: drought frequency (SPI-3 ≤ -1) from 2011 to 2025, as a map and a ranking.` },
+  { src: "images/acp-valeurs-propres.webp", w: 1100, h: 846, tab: ["Valeurs propres", "Eigenvalues"],
+    fr: `Analyse parallèle : les deux premières valeurs propres dépassent le seuil du hasard, les suivantes non. Deux axes sont retenus.`,
+    en: `Parallel analysis: the first two eigenvalues exceed the chance threshold, the others do not. Two axes are kept.` },
+  { src: "images/acp-cercle-1-2.webp", w: 1000, h: 1050, tab: ["Cercle 1-2", "Circle 1-2"],
+    fr: `Cercle des corrélations, axes 1 et 2 (40,0 % et 24,2 % de la variance) : indicateurs actifs en bleu, indicateurs supplémentaires en orange.`,
+    en: `Correlation circle, axes 1 and 2 (40.0% and 24.2% of the variance): active indicators in blue, supplementary indicators in orange.` },
+  { src: "images/acp-pays.webp", w: 1100, h: 974, tab: ["Pays", "Countries"],
+    fr: `Position des pays sur les axes 1 et 2. La taille du point indique la qualité de représentation.`,
+    en: `Position of the countries on axes 1 and 2. Point size shows the quality of representation.` },
+  { src: "images/carte-groupes.webp", w: 1200, h: 953, tab: ["Carte", "Map"],
+    fr: `Carte des trois groupes de pays issus de la classification. Sao Tomé-et-Principe reste hors groupe.`,
+    en: `Map of the three country groups from the clustering. São Tomé and Príncipe stays outside the groups.` },
+  { src: "images/acp-cercle-3-4.webp", w: 1000, h: 1083, tab: ["Cercle 3-4", "Circle 3-4"],
+    fr: `Cercle des corrélations, axes 3 et 4 : axes non retenus par l'analyse parallèle, lecture descriptive seulement.`,
+    en: `Correlation circle, axes 3 and 4: axes not kept by the parallel analysis, descriptive reading only.` }
+];
+(function () {
+  const tabs = document.getElementById("gtabs"), shot = document.getElementById("shot");
+  let cur = 0;
+  function show(i) {
+    cur = i; const g = GALLERY[i], l = root.dataset.lang === "en" ? "en" : "fr";
+    tabs.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    shot.innerHTML = `<img src="${g.src}" width="${g.w}" height="${g.h}" alt="${g[l]}"><figcaption>${L(g.fr, g.en)}</figcaption>`;
+  }
+  tabs.innerHTML = GALLERY.map(g => `<button type="button" aria-pressed="false">${L(g.tab[0], g.tab[1])}</button>`).join("");
+  tabs.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => show(i)));
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => show(cur)));
+  show(0);
+})();
+
+/* Contact */
+const todo = `<span class="todo">${L("à ajouter", "to add")}</span>`;
+const link = v => `<a href="${v}" target="_blank" rel="noopener">${v.replace(/^https?:\/\//, "")}</a>`;
+const rows = [
+  ["Email", CONFIG.email ? `<span id="mail">${CONFIG.email}</span>` : todo, !!CONFIG.email],
+  ["GitHub", CONFIG.github ? link(CONFIG.github) : todo, false],
+  ["LinkedIn", CONFIG.linkedin ? link(CONFIG.linkedin) : todo, false],
+  ["Kaggle", CONFIG.kaggle ? link(CONFIG.kaggle) : todo, false],
+  ["CV", CONFIG.cv ? `<a href="${CONFIG.cv}" target="_blank" rel="noopener">${L("Ouvrir le CV", "Open the CV")}</a>` : `<span class="todo">${L("sur demande", "on request")}</span>`, false]
+];
+document.getElementById("rows").innerHTML = rows.map(r =>
+  `<div><dt>${r[0]}</dt><dd>${r[1]}</dd>${r[2] ? `<button type="button" class="copy" id="copy">${L("Copier", "Copy")}</button>` : "<span></span>"}</div>`).join("");
+const copyBtn = document.getElementById("copy");
+if (copyBtn) copyBtn.addEventListener("click", async () => {
+  const el = document.getElementById("mail");
+  try { await navigator.clipboard.writeText(CONFIG.email); copyBtn.textContent = "OK"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+
+</script>
